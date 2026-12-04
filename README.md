@@ -1,5 +1,5 @@
 
-[![build status](https://github.com/nikossvnk/vcard4android/actions/workflows/check.yml/badge.svg)](https://github.com/nikossvnk/vcard4android/actions/workflows/check.yml)
+[![build status](https://github.com/ciphwren/vcard4android/actions/workflows/check.yml/badge.svg)](https://github.com/ciphwren/vcard4android/actions/workflows/check.yml)
 
 
 # vcard4android
@@ -21,7 +21,7 @@ Discussion: https://forums.bitfire.at/category/18/libraries
 
 ## Development and API migration
 
-This fork is maintained at `github.com/nikossvnk/vcard4android`. Use JDK 25,
+This fork is maintained at `github.com/ciphwren/vcard4android`. Use JDK 25,
 the included Gradle 9.8.2 wrapper, and Android SDK Platform 37.0. The module uses
 AGP 9.5.0, built-in Kotlin 2.4.21, Java 17 bytecode, minSdk 23, and core-library
 desugaring.
