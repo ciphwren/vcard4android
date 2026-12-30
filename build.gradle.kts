@@ -61,7 +61,7 @@ dependencies {
     implementation("org.apache.commons:commons-text:1.15.0")
 
     // ez-vcard to parse/generate vCards
-    api("com.googlecode.ez-vcard:ez-vcard:0.12.2") {
+    api("com.googlecode.ez-vcard:ez-vcard:0.12.3") {
         // hCard functionality not needed
         exclude(group = "org.jsoup")
         exclude(group = "org.freemarker")
