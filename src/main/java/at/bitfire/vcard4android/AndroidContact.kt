@@ -441,20 +441,20 @@ open class AndroidContact(
 
         when (row.getAsInteger(Website.TYPE)) {
             Website.TYPE_HOMEPAGE ->
-                url.type = Contact.URL_TYPE_HOMEPAGE
+                url.type = UrlType.get(Contact.URL_TYPE_HOMEPAGE)
             Website.TYPE_BLOG ->
-                url.type = Contact.URL_TYPE_BLOG
+                url.type = UrlType.get(Contact.URL_TYPE_BLOG)
             Website.TYPE_PROFILE ->
-                url.type = Contact.URL_TYPE_PROFILE
+                url.type = UrlType.get(Contact.URL_TYPE_PROFILE)
             Website.TYPE_HOME ->
-                url.type = "home"
+                url.type = UrlType.HOME
             Website.TYPE_WORK ->
-                url.type = "work"
+                url.type = UrlType.WORK
             Website.TYPE_FTP ->
-                url.type = Contact.URL_TYPE_FTP
+                url.type = UrlType.get(Contact.URL_TYPE_FTP)
             Website.TYPE_CUSTOM ->
                 row.getAsString(Website.LABEL)?.let {
-                    url.type = labelToXName(it)
+                    url.type = UrlType.get(labelToXName(it))
                     labeledUrl.label = it
                 }
         }
@@ -1030,13 +1030,14 @@ open class AndroidContact(
             typeCode = Website.TYPE_CUSTOM
             typeLabel = labeledUrl.label
         } else {
-            val type = url.type
+            // UrlType values are lower case
+            val type = url.type?.value
             typeCode = when (type) {
                 Contact.URL_TYPE_HOMEPAGE -> Website.TYPE_HOMEPAGE
                 Contact.URL_TYPE_BLOG ->     Website.TYPE_BLOG
                 Contact.URL_TYPE_PROFILE ->  Website.TYPE_PROFILE
-                "home" ->                    Website.TYPE_HOME
-                "work" ->                    Website.TYPE_WORK
+                UrlType.HOME.value ->        Website.TYPE_HOME
+                UrlType.WORK.value ->        Website.TYPE_WORK
                 Contact.URL_TYPE_FTP ->      Website.TYPE_FTP
                 null ->                      Website.TYPE_OTHER
                 else -> {

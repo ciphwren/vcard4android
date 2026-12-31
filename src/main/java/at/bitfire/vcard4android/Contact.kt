@@ -221,7 +221,8 @@ class Contact {
             val extToRemove = LinkedList<RawProperty>()
             for (prop in vCard.extendedProperties) {
                 var remove = true
-                when (prop.propertyName) {
+                // property names are case-insensitive; the PROPERTY_* constants are upper case
+                when (prop.propertyName.toUpperCase()) {
                     PROPERTY_ADDRESSBOOKSERVER_KIND ->
                         if (prop.value.equals(Kind.GROUP, true))
                             c.group = true
@@ -241,7 +242,7 @@ class Contact {
                 if (remove)
                     extToRemove += prop
             }
-            extToRemove.distinct().forEach { vCard.removeExtendedProperty(it.propertyName) }
+            extToRemove.distinct().forEach { vCard.removeExtendedProperty(it.propertyName.toString()) }
 
             if (c.uid == null) {
                 Constants.log.warning("Received vCard without UID, generating new one")

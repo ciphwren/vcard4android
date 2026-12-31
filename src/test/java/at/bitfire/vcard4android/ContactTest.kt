@@ -314,7 +314,7 @@ class ContactTest {
         for (url in c.urls) {
             if ("https://davdroid.bitfire.at/" == url.property.value && url.property.type == null && url.label == null)
                 url1 = true
-            if ("http://www.swbyps.restaurant.french/~chezchic.html" == url.property.value && "x-blog" == url.property.type && "blog" == url.label)
+            if ("http://www.swbyps.restaurant.french/~chezchic.html" == url.property.value && "x-blog" == url.property.type?.value && "blog" == url.label)
                 url2 = true
         }
         assertTrue(url1 && url2)
