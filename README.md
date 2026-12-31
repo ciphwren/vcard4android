@@ -23,7 +23,7 @@ Discussion: https://forums.bitfire.at/category/18/libraries
 
 This fork is maintained at `github.com/ciphwren/vcard4android`. Use JDK 25,
 the included Gradle 9.8.2 wrapper, and Android SDK Platform 37.0. The module uses
-AGP 9.5.0, built-in Kotlin 2.4.21, Java 17 bytecode, minSdk 23, and core-library
+AGP 9.5.0, built-in Kotlin 2.4.21, Java 17 bytecode, minSdk 26, and core-library
 desugaring.
 
 ```sh
