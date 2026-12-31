@@ -176,7 +176,8 @@ class ContactTest {
         c.phoneNumbers += LabeledProperty(Telephone("12345"), "My Phone")
         val vCard = toString(c, GroupMethod.GROUP_VCARDS, VCardVersion.V3_0)
         assertTrue(vCard.contains("\ngroup1.TEL:12345\r\n"))
-        assertTrue(vCard.contains("\ngroup1.X-ABLabel:My Phone\r\n"))
+        // ez-vcard writes property names in upper case (they're case-insensitive)
+        assertTrue(vCard.contains("\ngroup1.X-ABLABEL:My Phone\r\n"))
 
         c = regenerate(c, VCardVersion.V4_0)
         assertEquals("12345", c.phoneNumbers.first().property.text)
@@ -314,7 +315,7 @@ class ContactTest {
         for (url in c.urls) {
             if ("https://davdroid.bitfire.at/" == url.property.value && url.property.type == null && url.label == null)
                 url1 = true
-            if ("http://www.swbyps.restaurant.french/~chezchic.html" == url.property.value && "x-blog" == url.property.type && "blog" == url.label)
+            if ("http://www.swbyps.restaurant.french/~chezchic.html" == url.property.value && "x-blog" == url.property.type?.value && "blog" == url.label)
                 url2 = true
         }
         assertTrue(url1 && url2)
